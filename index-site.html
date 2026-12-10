@@ -1,0 +1,835 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="Portfólio de João Luis — Analista de Processos com IA e Automação. Trabalho, notas profissionais, referências de estudo e laboratório de projetos, conectados." />
+<link rel="icon" href="data:," />
+<title>João Luis — Processos, IA e Automação</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#07080a; --bg-2:#0b0d10; --panel:#101216; --panel-2:#16191f; --panel-3:#1c2027;
+  --ink:#f2efe8; --ink-2:#c3c6cc; --muted:#8a9099; --muted-2:#6b7078;
+  --line:#22262e; --line-strong:#343943;
+  --trabalho:#2ee6c3; --escrita:#b79cff; --biblioteca:#ffc24b; --lab:#7ee787; --sobre:#ff8fa3; --agora:#7dd3fc;
+  --radius:16px; --radius-sm:12px;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+  --display:"Plus Jakarta Sans",system-ui,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --bottom-nav-h:72px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16.5px;line-height:1.65;-webkit-font-smoothing:antialiased;padding-bottom:0}
+@media(max-width:900px){body{padding-bottom:calc(var(--bottom-nav-h) + max(env(safe-area-inset-bottom,0px),12px))}}
+::selection{background:var(--ink);color:var(--bg)}
+a{color:inherit} button{font-family:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:var(--display)}
+.wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+
+/* ===== PROGRESS + TOPBAR ===== */
+.progress{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--trabalho),var(--escrita),var(--biblioteca),var(--lab));width:0%;z-index:100;transition:width .1s linear}
+.topbar{position:sticky;top:0;z-index:60;background:rgba(7,8,10,.82);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1140px;margin:0 auto;padding:0 22px;display:flex;align-items:center;gap:16px;min-height:64px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-family:var(--mono);font-weight:600;font-size:.92rem;letter-spacing:.02em;min-height:44px;flex:none}
+.brand .sig{width:28px;height:28px;border-radius:9px;background:var(--panel-3);border:1px solid var(--line-strong);display:grid;place-items:center;flex:none}
+.brand .sig i{width:9px;height:9px;border-radius:50%;background:var(--trabalho);box-shadow:0 0 10px var(--trabalho);display:block}
+.brand small{color:var(--muted);font-weight:400}
+nav.mainnav{margin-left:auto}
+nav.mainnav ul{list-style:none;margin:0;padding:4px;display:flex;gap:2px;background:var(--panel);border:1px solid var(--line);border-radius:999px}
+nav.mainnav button{background:transparent;border:0;cursor:pointer;color:var(--muted);font-size:.86rem;font-weight:600;padding:9px 13px;min-height:38px;border-radius:999px;display:inline-flex;align-items:center;gap:7px;white-space:nowrap;transition:all .2s}
+nav.mainnav button .dot{width:7px;height:7px;border-radius:50%;background:var(--ac,var(--ink));flex:none}
+nav.mainnav button:hover{color:var(--ink)}
+nav.mainnav button.active{background:var(--ink);color:#0a0a0a}
+nav.mainnav button.active .dot{background:#0a0a0a}
+.top-cta{flex:none;display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#0a0a0a;font-weight:700;font-size:.86rem;text-decoration:none;padding:10px 16px;border-radius:999px;min-height:40px}
+.top-cta:hover{opacity:.9}
+.contextbar{border-top:1px solid var(--line);background:rgba(11,13,16,.7)}
+.contextbar-in{max-width:1140px;margin:0 auto;padding:0 22px;display:flex;align-items:center;gap:12px;min-height:40px;font-size:.82rem}
+.contextbar .here{color:var(--muted)} .contextbar .here b{color:var(--ink);font-weight:600}
+.contextbar .here .sep{margin:0 6px;opacity:.5}
+.contextbar button{margin-left:auto;background:none;border:0;color:var(--muted);cursor:pointer;font-size:.82rem;font-weight:600;padding:8px 4px;min-height:36px}
+.contextbar button:hover{color:var(--ink)}
+
+/* Bottom nav — mobile */
+.bottom-nav{display:none}
+@media(max-width:900px){
+  nav.mainnav{display:none} .top-cta{display:none} .brand small{display:none}
+  .bottom-nav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:70;background:rgba(10,11,14,.92);backdrop-filter:blur(18px);border-top:1px solid var(--line-strong);padding:6px 4px calc(max(env(safe-area-inset-bottom,0px),8px));gap:2px}
+  .bottom-nav button{flex:1;background:none;border:0;cursor:pointer;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 2px 4px;border-radius:12px;font-size:.64rem;font-weight:600;letter-spacing:.02em;min-height:52px}
+  .bottom-nav button .ic{width:22px;height:22px;border-radius:7px;display:grid;place-items:center;font-family:var(--mono);font-size:.68rem;font-weight:700;border:1.5px solid currentColor}
+  .bottom-nav button.active{color:var(--ink)} .bottom-nav button.active .ic{background:var(--ac);border-color:var(--ac);color:#0a0a0a}
+}
+
+/* ===== VIEWS ===== */
+.view{display:none}.view.on{display:block;animation:vin .38s cubic-bezier(.22,1,.36,1)}
+@keyframes vin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s cubic-bezier(.22,1,.36,1)}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
+
+/* ===== HERO ===== */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);background:radial-gradient(720px 420px at 85% -10%,rgba(46,230,195,.09),transparent 60%),radial-gradient(600px 400px at 5% 110%,rgba(183,156,255,.08),transparent 60%),var(--bg)}
+#net{position:absolute;inset:0;width:100%;height:100%;opacity:.45;pointer-events:none}
+.hero-in{position:relative;padding:56px 0 48px}
+.sysline{font-family:var(--mono);font-size:.74rem;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.sysline .live{width:8px;height:8px;border-radius:50%;background:var(--lab);box-shadow:0 0 12px var(--lab);animation:pulse 2.2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:start}
+.hero h1{font-size:clamp(2.6rem,6vw,4.4rem);line-height:.98;letter-spacing:-.035em;margin:0 0 14px;font-weight:800}
+.hero h1 .thin{display:block;color:var(--muted);font-weight:600}
+.hero .role{font-family:"Newsreader",Georgia,serif;font-style:italic;font-size:clamp(1.2rem,2.4vw,1.5rem);color:var(--ink-2);margin:0 0 16px}
+.hero .lede{color:var(--ink-2);max-width:56ch;font-size:1.02rem;margin:0 0 22px}.hero .lede strong{color:var(--ink)}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;min-height:48px;border-radius:999px;font-weight:600;font-size:.93rem;text-decoration:none;cursor:pointer;border:1px solid var(--line-strong);background:var(--panel-2);color:var(--ink);transition:all .2s}
+.btn:hover{border-color:var(--ink-2);transform:translateY(-1px)} .btn.primary{background:var(--ink);color:#0a0a0a;border-color:var(--ink)} .btn.primary:hover{opacity:.9}
+.hero-stats{display:flex;gap:0;border:1px solid var(--line);border-radius:var(--radius-sm);overflow:hidden;background:rgba(16,18,22,.7)}
+.hero-stats div{flex:1;padding:13px 14px;border-right:1px solid var(--line)} .hero-stats div:last-child{border-right:0}
+.hero-stats b{display:block;font-family:var(--display);font-size:1.05rem;line-height:1.2} .hero-stats span{font-size:.76rem;color:var(--muted);line-height:1.35;display:block}
+
+/* Universe map card */
+.map-card{border:1px solid var(--line-strong);border-radius:20px;background:linear-gradient(180deg,var(--panel-2),var(--panel));padding:20px;position:relative}
+.map-card .mk{font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;margin-bottom:14px}
+.map-nodes{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.map-node{text-align:left;cursor:pointer;border:1px solid var(--line);background:var(--bg-2);color:var(--ink);border-radius:13px;padding:13px 14px;min-height:44px;transition:all .2s;width:100%}
+.map-node:hover{border-color:var(--ac);transform:translateY(-2px)}
+.map-node.wide{grid-column:1/-1}
+.map-node .mn-top{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:.7rem;color:var(--ac);font-weight:600;margin-bottom:4px}
+.map-node .mn-top i{width:7px;height:7px;border-radius:50%;background:var(--ac);display:block}
+.map-node b{font-size:.96rem;display:block;line-height:1.25} .map-node span{font-size:.8rem;color:var(--muted);line-height:1.4;display:block}
+.map-card .hint{font-size:.8rem;color:var(--muted);margin:13px 0 0;text-align:center}
+
+/* Doors */
+.doors-label{font-family:var(--mono);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:34px 0 12px;display:flex;align-items:center;gap:10px}
+.doors-label::after{content:"";flex:1;height:1px;background:var(--line)}
+.doors{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.door{text-align:left;cursor:pointer;border:1px solid var(--line-strong);border-radius:18px;background:linear-gradient(180deg,var(--panel-2),var(--panel));color:var(--ink);padding:24px;min-height:44px;transition:all .22s}
+.door:hover{transform:translateY(-3px);border-color:var(--dc);box-shadow:0 12px 32px -12px color-mix(in srgb,var(--dc) 35%,transparent)}
+.door .dk{font-family:var(--mono);font-size:.72rem;letter-spacing:.11em;text-transform:uppercase;margin-bottom:12px;display:flex;align-items:center;gap:8px;color:var(--muted)}
+.door .dk .dot{width:8px;height:8px;border-radius:50%;background:var(--dc)}
+.door h2{font-size:1.4rem;margin:0 0 8px;letter-spacing:-.02em;line-height:1.2;font-family:var(--display)}
+.door p{color:var(--muted);margin:0 0 16px;font-size:.94rem;line-height:1.55}
+.door .go{font-family:var(--mono);font-size:.85rem;color:var(--dc);font-weight:600}
+.door.d-work{--dc:var(--trabalho)} .door.d-ideas{--dc:var(--escrita)}
+.free-note{font-size:.86rem;color:var(--muted);margin:12px 0 0;text-align:center}
+
+/* Index */
+.index-sec{padding:48px 0 8px}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:8px;flex-wrap:wrap}
+.sec-head .idx{font-family:var(--mono);font-size:.78rem;color:var(--ac,var(--muted));letter-spacing:.1em}
+.sec-head h2{font-size:1.65rem;letter-spacing:-.02em;margin:0;line-height:1.15;font-family:var(--display)}
+.sec-sub{color:var(--muted);margin:0 0 26px;max-width:62ch}
+.area-list{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--panel)}
+.area-row{display:grid;grid-template-columns:58px 1fr auto;gap:16px;align-items:center;width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid var(--line);color:var(--ink);cursor:pointer;padding:19px 18px;min-height:44px;transition:background .2s}
+.area-row:last-child{border-bottom:0}.area-row:hover{background:var(--panel-2)}
+.area-row .num{font-family:var(--mono);font-size:1.2rem;color:var(--ac);font-weight:600}
+.area-row .t b{display:block;font-size:1.08rem;letter-spacing:-.01em;font-family:var(--display)}
+.area-row .t span{color:var(--muted);font-size:.9rem;line-height:1.45;display:block;max-width:58ch}
+.area-row .cnt{font-family:var(--mono);font-size:.76rem;color:var(--muted);white-space:nowrap;text-align:right}.area-row .cnt .arr{color:var(--ac);font-size:1rem}
+.now-strip{margin:22px 0 56px;border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:19px 21px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;width:100%;text-align:left;color:var(--ink);cursor:pointer;min-height:44px;transition:border-color .2s}
+.now-strip:hover{border-color:var(--agora)}
+.now-strip .k{font-family:var(--mono);font-size:.72rem;letter-spacing:.11em;text-transform:uppercase;color:var(--agora);font-weight:600;white-space:nowrap}
+.now-strip .v{color:var(--ink-2);font-size:.95rem;flex:1;min-width:220px}.now-strip .v b{color:var(--ink)} .now-strip .arr{font-family:var(--mono);color:var(--agora)}
+
+/* ===== VIEW LAYOUT ===== */
+.crumbs{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:26px 0 0;font-size:.84rem}
+.crumbs button{background:none;border:0;cursor:pointer;color:var(--muted);font-weight:600;padding:8px 2px;min-height:40px;display:inline-flex;align-items:center;gap:6px}
+.crumbs button:hover{color:var(--ink)} .crumbs .sep{color:var(--muted-2)} .crumbs .cur{color:var(--ink);font-weight:700;display:inline-flex;align-items:center;gap:7px}
+.crumbs .cur i{width:7px;height:7px;border-radius:50%;background:var(--ac);display:block}
+.view-head{padding:18px 0 8px}
+.view-head .idx{font-family:var(--mono);font-size:.78rem;letter-spacing:.12em;color:var(--ac);text-transform:uppercase;display:block;margin-bottom:12px}
+.view-head h2{font-size:clamp(2rem,5vw,3.1rem);letter-spacing:-.03em;line-height:1.02;margin:0 0 14px;font-weight:800}
+.view-head .sub{color:var(--ink-2);max-width:62ch;font-size:1.02rem;margin:0}
+.view-body{padding:28px 0 12px}
+h3.blk{font-size:1.18rem;letter-spacing:-.01em;margin:38px 0 14px;font-family:var(--display)} h3.blk:first-child{margin-top:0}
+p{margin:0 0 14px}.muted{color:var(--muted)}.small{font-size:.9rem}
+
+/* Next/prev footer nav */
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:36px 0 56px}
+.pager button{cursor:pointer;text-align:left;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:15px;padding:17px 19px;min-height:44px;transition:all .2s}
+.pager button:hover{border-color:var(--ac);transform:translateY(-2px)}
+.pager button.next{text-align:right}
+.pager .pk{font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:5px}
+.pager b{font-size:1.02rem;font-family:var(--display)} .pager b span{color:var(--ac)}
+
+/* ===== CASES ===== */
+.case{border:1px solid var(--line);border-radius:18px;background:var(--panel);padding:25px 25px 8px;margin-bottom:16px}
+.case-head{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:baseline}
+.case-head .org{font-size:1.16rem;font-weight:700;letter-spacing:-.01em;font-family:var(--display)}
+.case-head .when{font-family:var(--mono);font-size:.76rem;color:var(--muted);white-space:nowrap}
+.case .role-line{color:var(--ac);font-weight:600;font-size:.92rem;margin:2px 0 14px}
+.case-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px 26px}
+.case-block{margin-bottom:14px}.case-block .k{font-family:var(--mono);font-size:.7rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.case-block p{font-size:.94rem;color:var(--ink-2);margin:0}.case-block p strong{color:var(--ink)}
+.result-band{border-top:1px dashed var(--line-strong);margin:2px -25px 0;padding:15px 25px 17px;display:flex;gap:24px;flex-wrap:wrap}
+.result-band .r .n{font-size:1.28rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.15;color:var(--ac);font-family:var(--display)}
+.result-band .r .c{color:var(--muted);font-size:.82rem;line-height:1.4;max-width:24ch}
+
+/* ===== TRANSFORM DEMO (AS-IS → TO-BE) ===== */
+.demo{border:1px solid color-mix(in srgb,var(--trabalho) 40%,var(--line-strong));border-radius:20px;background:linear-gradient(180deg,#12161a,var(--panel));padding:26px;margin-bottom:8px;overflow:hidden}
+.demo-head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start;margin-bottom:6px}
+.demo-head h3{margin:0;font-size:1.3rem;letter-spacing:-.02em}
+.demo-head p{color:var(--muted);font-size:.92rem;margin:4px 0 0;max-width:52ch}
+.demo-badge{font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--trabalho);border:1px solid color-mix(in srgb,var(--trabalho) 45%,transparent);padding:6px 11px;border-radius:999px;white-space:nowrap}
+.demo-toggle{display:flex;gap:6px;background:var(--bg-2);border:1px solid var(--line);border-radius:999px;padding:4px;width:fit-content;margin:16px 0 18px}
+.demo-toggle button{border:0;cursor:pointer;background:transparent;color:var(--muted);font-weight:700;font-size:.88rem;padding:9px 18px;border-radius:999px;min-height:40px;transition:all .2s}
+.demo-toggle button.on-asis{background:#3a2b22;color:#ffb38a}.demo-toggle button.on-tobe{background:var(--trabalho);color:#06231d}
+.demo-flow{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-bottom:18px}
+.flow-step{border:1px solid var(--line);border-radius:13px;padding:13px 12px;background:var(--bg-2);position:relative;min-height:118px;transition:border-color .3s}
+.flow-step .fs-n{font-family:var(--mono);font-size:.68rem;color:var(--muted);margin-bottom:7px;display:block}
+.flow-step .fs-asis,.flow-step .fs-tobe{font-size:.86rem;line-height:1.4;font-weight:600;display:block}
+.flow-step .fs-tobe{color:var(--trabalho)} .flow-step .fs-detail{font-size:.76rem;color:var(--muted);line-height:1.4;display:block;margin-top:4px;font-weight:400}
+.flow-step .fs-arrow{position:absolute;right:-11px;top:50%;transform:translateY(-50%);z-index:2;color:var(--muted);font-family:var(--mono);font-size:.8rem}
+.demo-slider-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.demo-slider-row label{font-family:var(--mono);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+input[type=range].demo-range{flex:1;min-width:180px;-webkit-appearance:none;appearance:none;height:8px;border-radius:99px;background:linear-gradient(90deg,#e08a5a var(--fill,0%),var(--trabalho) var(--fill,0%));outline-offset:4px;cursor:pointer}
+input[type=range].demo-range::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--ink);border:3px solid var(--bg);box-shadow:0 2px 10px rgba(0,0,0,.5);cursor:grab}
+input[type=range].demo-range::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--ink);border:3px solid var(--bg);cursor:grab}
+.demo-state{font-family:var(--mono);font-size:.8rem;font-weight:600;min-width:86px;text-align:right}
+.demo-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.metric{border:1px solid var(--line);border-radius:13px;padding:14px 15px;background:var(--bg-2)}
+.metric .mk2{font-size:.78rem;color:var(--muted);margin-bottom:3px}.metric .mv{font-family:var(--display);font-size:1.35rem;font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums}
+.metric .bar{height:6px;border-radius:99px;background:var(--panel-3);margin-top:9px;overflow:hidden}.metric .bar i{display:block;height:100%;border-radius:99px;transition:width .15s linear}
+.demo-note{font-size:.83rem;color:var(--muted);margin:14px 0 2px}
+
+/* Steps / skills */
+.steps{display:flex;flex-direction:column}
+.step-row{display:grid;grid-template-columns:56px 1fr;gap:16px;padding:17px 0;border-bottom:1px solid var(--line)} .step-row:last-child{border-bottom:none}
+.step-row .n{font-family:var(--mono);font-size:1.3rem;font-weight:600;color:var(--ac)}
+.step-row h4{margin:0 0 3px;font-size:1.01rem;font-family:var(--display)} .step-row p{color:var(--ink-2);margin:0;font-size:.95rem;max-width:62ch}
+.skill-groups{display:grid;grid-template-columns:1fr 1fr;gap:20px 32px}
+.skill-group h4{font-family:var(--mono);font-size:.74rem;letter-spacing:.09em;text-transform:uppercase;color:var(--ac);margin:0 0 10px;font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{background:var(--panel-2);border:1px solid var(--line);color:var(--ink-2);border-radius:8px;padding:6px 11px;font-size:.86rem;font-weight:500;line-height:1.35;transition:border-color .2s}.tag:hover{border-color:var(--line-strong)}
+.tag.dev{border-style:dashed;color:var(--muted)} .tag.dev em{font-style:normal;color:var(--biblioteca);font-size:.78rem}
+
+/* Entries */
+.entry{border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:22px 24px;margin-bottom:14px;transition:border-color .3s,box-shadow .3s}
+.entry.flash{border-color:var(--ac);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 25%,transparent)}
+.entry-top{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.entry h3{margin:0 0 4px;font-size:1.12rem;letter-spacing:-.01em;line-height:1.3;font-family:var(--display)}
+.entry h3.serif{font-family:"Newsreader",Georgia,serif;font-weight:500;font-size:1.28rem}
+.entry .by{color:var(--muted);font-size:.89rem;margin:0 0 10px}
+.entry p{color:var(--ink-2);font-size:.95rem}.entry p:last-of-type{margin-bottom:0}
+.status{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:.72rem;letter-spacing:.05em;padding:5px 10px;border-radius:999px;border:1px solid var(--line-strong);color:var(--ink-2);white-space:nowrap}
+.status .dot{width:7px;height:7px;border-radius:50%;background:var(--ac);flex:none}.status.amber .dot{background:var(--biblioteca)}
+.conns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding-top:14px;border-top:1px dashed var(--line);align-items:center}
+.conns .ck{font-family:var(--mono);font-size:.7rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-right:2px}
+.conn{background:none;border:1px solid var(--line-strong);border-radius:999px;cursor:pointer;color:var(--ink-2);font-size:.83rem;padding:8px 13px;min-height:40px;display:inline-flex;align-items:center;gap:7px;transition:all .2s}
+.conn:hover{color:var(--ink);border-color:var(--cc,var(--ink-2));transform:translateY(-1px)}
+.conn .cdot{width:7px;height:7px;border-radius:50%;background:var(--cc);flex:none}.conn .arr{font-family:var(--mono);color:var(--cc)}
+.essay-list{border:1px solid var(--line);border-radius:16px;background:var(--panel);overflow:hidden}
+.essay-row{display:grid;grid-template-columns:1fr auto;gap:8px 16px;padding:16px 22px;border-bottom:1px solid var(--line);align-items:baseline}.essay-row:last-child{border-bottom:none}
+.essay-row .t{font-family:"Newsreader",Georgia,serif;font-size:1.1rem}.essay-row .th{color:var(--muted);font-size:.84rem;font-family:var(--mono);white-space:nowrap}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.filters button{background:var(--panel);border:1px solid var(--line-strong);color:var(--muted);cursor:pointer;border-radius:999px;padding:9px 15px;min-height:44px;font-size:.87rem;font-weight:500;transition:all .2s}
+.filters button[aria-pressed="true"]{background:var(--ink);color:#0a0a0a;border-color:var(--ink)}
+.fact-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:8px}
+.fact{background:var(--panel);padding:17px 20px}.fact .k{font-family:var(--mono);font-size:.7rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.fact .v{font-weight:600;font-size:.98rem;line-height:1.45}.fact .v span{display:block;color:var(--muted);font-weight:400;font-size:.87rem}
+.archive-box{border:1px dashed var(--line-strong);border-radius:16px;padding:20px 22px;background:var(--bg-2)}
+.archive-box .k{font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--sobre);margin-bottom:10px}
+.archive-box p{color:var(--ink-2);font-size:.94rem;margin:0}
+.now-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.now-item{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:17px 0;border-bottom:1px solid var(--line)}.now-item:last-child{border-bottom:none}
+.now-item .k{font-family:var(--mono);font-size:.74rem;letter-spacing:.07em;text-transform:uppercase;color:var(--agora);padding-top:4px}
+.now-item p{color:var(--ink-2);margin:0}.now-item p b{color:var(--ink)}
+.contact-box{border:1px solid var(--line-strong);border-radius:18px;background:linear-gradient(180deg,var(--panel-2),var(--panel));padding:26px 24px;margin-top:34px}
+.contact-box h3{margin:0 0 8px;font-size:1.28rem;letter-spacing:-.015em}
+.contact-box p{color:var(--muted);margin:0 0 18px;max-width:54ch}
+.contact-actions{display:flex;gap:10px;flex-wrap:wrap}
+.copy-feedback{font-size:.87rem;color:var(--muted);margin-top:12px;min-height:1.3em}
+footer{border-top:1px solid var(--line);margin-top:20px}
+.foot-in{max-width:1140px;margin:0 auto;padding:22px 22px 30px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:.83rem;font-family:var(--mono)}
+.back-top{position:fixed;right:18px;bottom:18px;z-index:65;width:46px;height:46px;border-radius:50%;border:1px solid var(--line-strong);background:var(--panel-2);color:var(--ink);cursor:pointer;font-size:1.05rem;display:none;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.back-top.show{display:grid}
+@media(max-width:900px){.back-top{bottom:calc(var(--bottom-nav-h) + max(env(safe-area-inset-bottom,0px),12px) + 12px)}}
+@media(max-width:960px){.hero-grid{grid-template-columns:1fr}.demo-flow{grid-template-columns:1fr 1fr}.flow-step .fs-arrow{display:none}.flow-step:last-child{grid-column:1/-1}}
+@media(max-width:860px){.doors{grid-template-columns:1fr}.case-grid{grid-template-columns:1fr}.skill-groups{grid-template-columns:1fr}.area-row{grid-template-columns:48px 1fr}.area-row .cnt{grid-column:2;text-align:left}.now-item{grid-template-columns:1fr;gap:4px}.hero-in{padding:38px 0 36px}.pager{grid-template-columns:1fr}.pager button.next{text-align:left}.demo-metrics{grid-template-columns:1fr}}
+@media(max-width:520px){.demo-flow{grid-template-columns:1fr}.flow-step{min-height:0}.flow-step:last-child{grid-column:auto}.hero-stats{flex-direction:column}.hero-stats div{border-right:0;border-bottom:1px solid var(--line)}.hero-stats div:last-child{border-bottom:0}}
+@media(max-width:480px){.fact-grid{grid-template-columns:1fr}.essay-row{grid-template-columns:1fr}.essay-row .th{white-space:normal}.map-nodes{grid-template-columns:1fr}.map-node.wide{grid-column:auto}}
+</style>
+</head>
+<body>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<!-- ============ TOP BAR ============ -->
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#" data-go="inicio"><span class="sig" aria-hidden="true"><i></i></span>JOÃO&nbsp;LUIS <small>/ portfólio</small></a>
+    <nav class="mainnav" aria-label="Áreas do universo">
+      <ul>
+        <li><button type="button" data-go="inicio"><span class="dot" style="background:var(--ink)"></span>Início</button></li>
+        <li><button type="button" data-go="trabalho" style="--ac:var(--trabalho)"><span class="dot"></span>01 Trabalho</button></li>
+        <li><button type="button" data-go="escrita" style="--ac:var(--escrita)"><span class="dot"></span>02 Escrita</button></li>
+        <li><button type="button" data-go="biblioteca" style="--ac:var(--biblioteca)"><span class="dot"></span>03 Biblioteca</button></li>
+        <li><button type="button" data-go="laboratorio" style="--ac:var(--lab)"><span class="dot"></span>04 Lab</button></li>
+        <li><button type="button" data-go="sobre" style="--ac:var(--sobre)"><span class="dot"></span>05 Sobre</button></li>
+        <li><button type="button" data-go="agora" style="--ac:var(--agora)"><span class="dot"></span>Agora</button></li>
+      </ul>
+    </nav>
+    <a class="top-cta" href="mailto:azjoaoluis7@gmail.com">Fale comigo →</a>
+  </div>
+  <div class="contextbar" aria-live="polite">
+    <div class="contextbar-in">
+      <span class="here" id="ctxLabel">Você está em <b>Início</b></span>
+      <button type="button" id="ctxBack">← Voltar ao início</button>
+    </div>
+  </div>
+</header>
+
+<!-- Bottom nav (mobile) -->
+<nav class="bottom-nav" aria-label="Navegação principal">
+  <button type="button" data-go="inicio" style="--ac:var(--ink)"><span class="ic">⌂</span>Início</button>
+  <button type="button" data-go="trabalho" style="--ac:var(--trabalho)"><span class="ic">01</span>Trabalho</button>
+  <button type="button" data-go="escrita" style="--ac:var(--escrita)"><span class="ic">02</span>Escrita</button>
+  <button type="button" data-go="biblioteca" style="--ac:var(--biblioteca)"><span class="ic">03</span>Biblio.</button>
+  <button type="button" data-go="laboratorio" style="--ac:var(--lab)"><span class="ic">04</span>Lab</button>
+  <button type="button" data-go="sobre" style="--ac:var(--sobre)"><span class="ic">05</span>Sobre</button>
+</nav>
+<button type="button" class="back-top" id="backTop" aria-label="Voltar ao topo">↑</button>
+
+<!-- ============ INÍCIO ============ -->
+<div class="view" id="view-inicio">
+  <div class="hero">
+    <canvas id="net" aria-hidden="true"></canvas>
+    <div class="wrap hero-in">
+      <div class="sysline"><span class="live" aria-hidden="true"></span> Portfólio · v2 · Fortaleza, CE · atualizado em 9 dez 2026 <span style="margin-left:auto">Use o menu fixo — você nunca se perde aqui</span></div>
+      <div class="hero-grid">
+        <div>
+          <h1>João Luis<span class="thin">processos, IA e automação.</span></h1>
+          <p class="role">Analista de Processos com IA e Automação — dados e BI como apoio.</p>
+          <p class="lede">Portfólio profissional, notas de trabalho, referências de estudo e laboratório de projetos num lugar só. Eu mapeio processos como eles são, meço onde perdem tempo e dinheiro, e automatizo o que é repetitivo. <strong>Comece por onde quiser — o menu no topo (e embaixo, no celular) te leva a qualquer área em um toque.</strong></p>
+          <div class="hero-actions">
+            <button type="button" class="btn primary" data-go="trabalho">Ver meu trabalho →</button>
+            <button type="button" class="btn" data-go="laboratorio">Ir ao laboratório</button>
+          </div>
+          <div class="hero-stats" aria-label="Números em destaque">
+            <div><b>~1 sem → ~2 dias</b><span>ciclo na BioRegistro após automação</span></div>
+            <div><b>207 + 86</b><span>pessoas encontradas fora de benefícios em Uruburetama</span></div>
+            <div><b>80 mil</b><span>candidatos na maior base processada</span></div>
+          </div>
+        </div>
+        <div class="map-card" aria-label="Mapa do universo — toque para navegar">
+          <div class="mk"><span>Mapa do universo</span><span>toque para ir →</span></div>
+          <div class="map-nodes">
+            <button type="button" class="map-node wide" data-go="trabalho" style="--ac:var(--trabalho)"><span class="mn-top"><i></i>01 · PARA CONTRATAR</span><b>Trabalho</b><span>Casos com número, método e a demo AS-IS → TO-BE</span></button>
+            <button type="button" class="map-node" data-go="escrita" style="--ac:var(--escrita)"><span class="mn-top"><i></i>02</span><b>Escrita</b><span>Como eu penso</span></button>
+            <button type="button" class="map-node" data-go="biblioteca" style="--ac:var(--biblioteca)"><span class="mn-top"><i></i>03</span><b>Biblioteca</b><span>Referências de estudo</span></button>
+            <button type="button" class="map-node" data-go="laboratorio" style="--ac:var(--lab)"><span class="mn-top"><i></i>04</span><b>Laboratório</b><span>O que eu experimento</span></button>
+            <button type="button" class="map-node" data-go="sobre" style="--ac:var(--sobre)"><span class="mn-top"><i></i>05</span><b>Sobre</b><span>Trajetória e perfil</span></button>
+          </div>
+          <p class="hint">As áreas se conectam entre si — dentro de cada página, os botões “Conecta com” atravessam o universo.</p>
+        </div>
+      </div>
+
+      <div class="doors-label">Duas portas de entrada — escolha uma, sem compromisso</div>
+      <div class="doors">
+        <button type="button" class="door d-work" data-go="trabalho">
+          <span class="dk"><span class="dot" aria-hidden="true"></span> Porta A · Recrutadores e empresas</span>
+          <h2>Conheça meu trabalho</h2>
+          <p>Casos reais com números: setor público, operação de concursos em escala e ensino de tecnologia. Meu método, minhas ferramentas e como me contratar.</p>
+          <span class="go">Entrar pelo Trabalho →</span>
+        </button>
+        <button type="button" class="door d-ideas" data-go="escrita">
+          <span class="dk"><span class="dot" aria-hidden="true"></span> Porta B · Curiosos e leitores</span>
+          <h2>Explore minhas ideias</h2>
+          <p>Notas profissionais, referências de estudo e experimentos em andamento. Tudo conectado: uma nota aponta para uma referência, uma referência alimenta um projeto.</p>
+          <span class="go">Entrar pela Escrita →</span>
+        </button>
+      </div>
+      <p class="free-note">Escolheu uma porta? Você não fica preso nela — o menu fixo leva a qualquer área, a qualquer momento.</p>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="index-sec">
+      <div class="sec-head"><span class="idx">ÍNDICE DO UNIVERSO</span><h2>Cinco áreas, um sistema só</h2></div>
+      <p class="sec-sub">Nada aqui vive isolado. Cada área liga para as outras — siga as conexões dentro das páginas e você atravessa o universo inteiro.</p>
+      <div class="area-list">
+        <button type="button" class="area-row" data-go="trabalho" style="--ac:var(--trabalho)"><span class="num">01</span><span class="t"><b>Trabalho</b><span>Casos com problema, papel, processo e número — Prefeitura de Uruburetama, BioRegistro, EEMTI e o método por trás.</span></span><span class="cnt">4 casos · método · ferramentas<br /><span class="arr">abrir →</span></span></button>
+        <button type="button" class="area-row" data-go="escrita" style="--ac:var(--escrita)"><span class="num">02</span><span class="t"><b>Escrita</b><span>Notas profissionais sobre processos, IA e automação — como trabalho e o que aprendo na prática.</span></span><span class="cnt">2 notas profissionais<br /><span class="arr">abrir →</span></span></button>
+        <button type="button" class="area-row" data-go="biblioteca" style="--ac:var(--biblioteca)"><span class="num">03</span><span class="t"><b>Biblioteca</b><span>Referências de estudo e leitura que apoiam meu trabalho — literatura clássica e engenharia de IA, cada uma com o motivo de estar aqui.</span></span><span class="cnt">2 referências<br /><span class="arr">abrir →</span></span></button>
+        <button type="button" class="area-row" data-go="laboratorio" style="--ac:var(--lab)"><span class="num">04</span><span class="t"><b>Laboratório</b><span>Projetos próprios e experimentos: rag-vault, João OS, copiloto de analytics, MGLASS — e a colaboração no E.V, que não é meu.</span></span><span class="cnt">6 frentes · com estágio real<br /><span class="arr">abrir →</span></span></button>
+        <button type="button" class="area-row" data-go="sobre" style="--ac:var(--sobre)"><span class="num">05</span><span class="t"><b>Sobre</b><span>Trajetória, formação e interesses em nível leve — o perfil por trás dos casos.</span></span><span class="cnt">perfil · trajetória<br /><span class="arr">abrir →</span></span></button>
+      </div>
+      <button type="button" class="now-strip" data-go="agora">
+        <span class="k">Agora · 9 dez 2026</span>
+        <span class="v">Buscando a próxima oportunidade em processos e automação, <b>validando meu posicionamento</b>, estudando agentes de IA e colaborando no E.V. A página Agora é o retrato datado do momento.</span>
+        <span class="arr">→</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 01 TRABALHO ============ -->
+<div class="view" id="view-trabalho" style="--ac:var(--trabalho)">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Trilha de navegação"><button type="button" data-go="inicio">← Início</button><span class="sep">/</span><span class="cur"><i></i>01 · Trabalho</span></nav>
+    <div class="view-head">
+      <span class="idx">01 · Trabalho — você está aqui</span>
+      <h2>Processo primeiro.<br />Ferramenta depois.</h2>
+      <p class="sub">Sou Analista de Processos com IA e Automação, com base em tecnologia da informação e dados como competência de apoio. Meu trabalho: encontrar o processo que todo mundo sabe que está errado, mapeá-lo, medir o estrago e automatizar a parte repetitiva — provando o ganho com número.</p>
+    </div>
+    <div class="view-body">
+
+      <!-- DEMO INTERATIVA -->
+      <section class="demo reveal" aria-label="Demonstração interativa: de AS-IS para TO-BE">
+        <div class="demo-head">
+          <div><h3>Veja na prática: AS-IS → TO-BE</h3><p>Um processo de pedidos genérico, do jeito que encontro nas empresas — e do jeito que deixo. Arraste o controle ou use os botões. Os números abaixo são ilustrativos do <em>tipo</em> de ganho que meço em cada projeto; os números reais dos meus casos estão logo abaixo.</p></div>
+          <span class="demo-badge">● Interativo — experimente</span>
+        </div>
+        <div class="demo-toggle" role="group" aria-label="Alternar entre AS-IS e TO-BE">
+          <button type="button" id="btnAsis" class="on-asis">AS-IS · como é hoje</button>
+          <button type="button" id="btnTobe">TO-BE · como fica</button>
+        </div>
+        <div class="demo-flow" id="demoFlow">
+          <div class="flow-step"><span class="fs-n">PASSO 1</span><span class="fs-asis">Pedido chega solto no WhatsApp</span><span class="fs-tobe" hidden>Pedido entra por formulário estruturado</span><span class="fs-detail fd-asis">Sem padrão, sem fila, fácil de perder</span><span class="fs-detail fd-tobe" hidden>Campos obrigatórios, registro automático</span><span class="fs-arrow">→</span></div>
+          <div class="flow-step"><span class="fs-n">PASSO 2</span><span class="fs-asis">Alguém anota à mão, num caderno</span><span class="fs-tobe" hidden>Fila digital única, em ordem</span><span class="fs-detail fd-asis">Letra ilegível, anotação some</span><span class="fs-detail fd-tobe" hidden>Todo mundo vê a mesma fila, ao vivo</span><span class="fs-arrow">→</span></div>
+          <div class="flow-step"><span class="fs-n">PASSO 3</span><span class="fs-asis">Repasse verbal para quem executa</span><span class="fs-tobe" hidden>Execução recebe na tela, com detalhe</span><span class="fs-detail fd-asis">“Achei que era sem cebola…”</span><span class="fs-detail fd-tobe" hidden>Item, observação e prioridade visíveis</span><span class="fs-arrow">→</span></div>
+          <div class="flow-step"><span class="fs-n">PASSO 4</span><span class="fs-asis">Erro aparece só na reclamação</span><span class="fs-tobe" hidden>Confirmação automática ao cliente</span><span class="fs-detail fd-asis">Retrabalho sem registro, sem causa</span><span class="fs-detail fd-tobe" hidden>Erro cai porque a origem foi corrigida</span><span class="fs-arrow">→</span></div>
+          <div class="flow-step"><span class="fs-n">PASSO 5</span><span class="fs-asis">Fechamento no papel, no fim do dia</span><span class="fs-tobe" hidden>Dashboard em tempo real</span><span class="fs-detail fd-asis">Ninguém sabe quanto vendeu nem onde travou</span><span class="fs-detail fd-tobe" hidden>Tempo, erro e gargalo medidos todo dia</span></div>
+        </div>
+        <div class="demo-slider-row">
+          <label for="demoRange">Arraste para transformar</label>
+          <input type="range" class="demo-range" id="demoRange" min="0" max="100" value="0" step="1" aria-label="Transformar processo de AS-IS para TO-BE" />
+          <span class="demo-state" id="demoState">AS-IS · 0%</span>
+        </div>
+        <div class="demo-metrics">
+          <div class="metric"><div class="mk2">Tempo de ciclo por pedido</div><div class="mv" id="mTime">18 min</div><div class="bar"><i id="bTime" style="width:100%;background:#e08a5a"></i></div></div>
+          <div class="metric"><div class="mk2">Taxa de erro</div><div class="mv" id="mErr">22%</div><div class="bar"><i id="bErr" style="width:88%;background:#e08a5a"></i></div></div>
+          <div class="metric"><div class="mk2">Visibilidade do gestor</div><div class="mv" id="mVis">Quase zero</div><div class="bar"><i id="bVis" style="width:6%;background:#e08a5a"></i></div></div>
+        </div>
+        <p class="demo-note">É assim que eu trabalho: primeiro desenho o AS-IS caixa por caixa, meço a linha de base, e só então desenho o TO-BE. Sem o “antes” medido, o “depois” não prova nada. Esta demo foi desenhada e programada por mim — é também uma amostra do meu trabalho de design e desenvolvimento.</p>
+      </section>
+
+      <h3 class="blk">Casos reais — com os números de verdade</h3>
+
+      <article class="case reveal">
+        <div class="case-head"><span class="org">BioRegistro — operação de concursos em escala</span><span class="when">jan – ago 2026 · Fortaleza</span></div>
+        <p class="role-line">Analista de Dados — automação de processos e IA aplicada à operação</p>
+        <div class="case-grid">
+          <div class="case-block"><div class="k">O problema</div><p>Processar inscrições e resultados de concursos era <strong>lento e sequencial</strong>: um concurso por vez, com editais e retificações tratados em grande parte à mão.</p></div>
+          <div class="case-block"><div class="k">O que eu fiz</div><p>Automatizei o processamento com <strong>SQL/PostgreSQL</strong> e IA aplicada, em lote. Os volumes são de frentes diferentes da operação — base do concurso, inscrições e resultados não são o mesmo número: na maior delas, a base de Feira de Santana tinha 80 mil candidatos.</p></div>
+        </div>
+        <div class="result-band">
+          <div class="r"><div class="n">~1 sem → ~2 dias</div><div class="c">ciclo de processamento, antes e depois da automação</div></div>
+          <div class="r"><div class="n">3–4</div><div class="c">concursos processados em paralelo</div></div>
+          <div class="r"><div class="n">80 mil</div><div class="c">candidatos na base do maior concurso (Feira de Santana)</div></div>
+          <div class="r"><div class="n">5.800 / 8.500</div><div class="c">classificados e inscrições processados nas suas frentes</div></div>
+        </div>
+        <div class="conns"><span class="ck">Conecta com</span>
+          <button type="button" class="conn" style="--cc:var(--lab)" data-go="laboratorio" data-target="lab-copilot"><span class="cdot"></span>Laboratório · AI Product Analytics Copilot <span class="arr">→</span></button>
+          <button type="button" class="conn" style="--cc:var(--biblioteca)" data-go="biblioteca" data-target="bib-karpathy"><span class="cdot"></span>Biblioteca · Karpathy, engenharia agêntica <span class="arr">→</span></button>
+        </div>
+      </article>
+
+      <article class="case reveal">
+        <div class="case-head"><span class="org">Prefeitura de Uruburetama — Cadastro Único digital</span><span class="when">fev – dez 2025 · Assistência Social</span></div>
+        <p class="role-line">Digitalização e organização de processos sociais</p>
+        <div class="case-grid">
+          <div class="case-block"><div class="k">O problema</div><p>Informações de <strong>~1.000 famílias em 38 bairros</strong> viviam em papel: difíceis de consultar, cruzar e usar para decidir quem precisava de ajuda.</p></div>
+          <div class="case-block"><div class="k">O que eu fiz</div><p>Digitalizei e organizei a base com OCR, planilhas e banco de dados, e construí soluções em <strong>Python e Streamlit</strong> para consultar e cruzar os dados das famílias.</p></div>
+        </div>
+        <div class="result-band">
+          <div class="r"><div class="n">207</div><div class="c">pessoas de baixa renda encontradas fora do Bolsa Família</div></div>
+          <div class="r"><div class="n">86</div><div class="c">pessoas com deficiência identificadas sem o BPC</div></div>
+          <div class="r"><div class="n">38</div><div class="c">bairros organizados numa base consultável</div></div>
+        </div>
+        <div class="conns"><span class="ck">Conecta com</span>
+          <button type="button" class="conn" style="--cc:var(--sobre)" data-go="sobre"><span class="cdot"></span>Sobre · minha trajetória no setor público <span class="arr">→</span></button>
+        </div>
+      </article>
+
+      <article class="case reveal">
+        <div class="case-head"><span class="org">EEMTI — instrutor de AWS Cloud Practitioner</span><span class="when">ensino técnico · Ceará</span></div>
+        <p class="role-line">Instrutor — formação de alunos para certificação em nuvem</p>
+        <div class="case-grid">
+          <div class="case-block"><div class="k">O contexto</div><p>Ensinar nuvem para <strong>80+ alunos</strong> é também um problema de processo: conteúdo, prática e ritmo precisam caber em quem está começando do zero.</p></div>
+          <div class="case-block"><div class="k">O resultado</div><p>Turmas conduzidas até a certificação com <strong>aprovação total</strong> — ensinar me obrigou a transformar conhecimento em sequência clara, que é a mesma habilidade de desenhar um processo.</p></div>
+        </div>
+        <div class="result-band">
+          <div class="r"><div class="n">80+</div><div class="c">alunos formados</div></div>
+          <div class="r"><div class="n">100%</div><div class="c">de aprovação na certificação</div></div>
+        </div>
+      </article>
+
+      <article class="case reveal">
+        <div class="case-head"><span class="org">Eduardo Nobre — estágio em desenvolvimento web</span><span class="when">desenvolvimento · testes · produto real</span></div>
+        <p class="role-line">Estagiário de desenvolvimento web</p>
+        <div class="case-grid">
+          <div class="case-block"><div class="k">O que eu fiz</div><p>Desenvolvimento e testes em produto real com <strong>React, Cypress, APIs, PostgreSQL, Docker e CI/CD</strong> — a base de engenharia que hoje sustenta meu trabalho de automação.</p></div>
+          <div class="case-block"><div class="k">O que ficou</div><p>Automação que eu desenho, eu sei o custo de construir e manter. Processo sem noção de engenharia vira desenho bonito que ninguém implanta.</p></div>
+        </div>
+      </article>
+
+      <h3 class="blk">Método — quatro movimentos, sempre nesta ordem</h3>
+      <div class="steps">
+        <div class="step-row"><div class="n">01</div><div><h4>Ouvir e mapear</h4><p>Converso com quem executa e desenho o processo caixa por caixa, como ele é — não como o manual diz. É no chão da operação que o gargalo aparece.</p></div></div>
+        <div class="step-row"><div class="n">02</div><div><h4>Medir a linha de base</h4><p>Antes de mudar qualquer coisa, registro tempo, erro, retrabalho e custo do processo atual. Sem esse número, nenhum “depois” prova nada.</p></div></div>
+        <div class="step-row"><div class="n">03</div><div><h4>Automatizar o repetitivo</h4><p>Automatizo primeiro a tarefa que se repete igual todo dia — com a ferramenta mais simples que resolve, e IA onde ela economiza tempo de verdade: classificar, extrair, resumir, responder o padrão.</p></div></div>
+        <div class="step-row"><div class="n">04</div><div><h4>Provar com número e alinhar o time</h4><p>Comparo antes e depois na mesma régua e apresento para quem trabalha no processo. Processo novo que o time não adotou é só um desenho bonito.</p></div></div>
+      </div>
+
+      <h3 class="blk">Ferramentas</h3>
+      <div class="skill-groups">
+        <div class="skill-group"><h4>Processos</h4><div class="tags"><span class="tag">Mapeamento AS-IS / TO-BE</span><span class="tag">Linha de base e indicadores</span><span class="tag">Diagnóstico de gargalos</span><span class="tag">Padronização de rotinas</span><span class="tag dev">BPMN <em>· em desenvolvimento</em></span></div></div>
+        <div class="skill-group"><h4>IA e automação</h4><div class="tags"><span class="tag">Agentes de IA</span><span class="tag">RAG</span><span class="tag">MCP</span><span class="tag">LLMs aplicados</span><span class="tag">n8n</span><span class="tag">Automação de rotinas</span></div></div>
+        <div class="skill-group"><h4>Dados — apoio</h4><div class="tags"><span class="tag">SQL</span><span class="tag">PostgreSQL</span><span class="tag">Python · Pandas</span><span class="tag">Streamlit</span><span class="tag">OCR e digitalização</span><span class="tag dev">Power BI / DAX <em>· em desenvolvimento</em></span></div></div>
+        <div class="skill-group"><h4>Base de engenharia</h4><div class="tags"><span class="tag">React</span><span class="tag">APIs</span><span class="tag">Cypress · testes</span><span class="tag">Docker</span><span class="tag">CI/CD</span><span class="tag">Git</span></div></div>
+      </div>
+      <p class="small muted" style="margin-top:14px;">Formação: Análise e Desenvolvimento de Sistemas pela UFC · Certificações Google IT Support e Google Data Analytics. Itens marcados como “em desenvolvimento” estão em estudo ativo — prefiro o rótulo honesto ao domínio fingido.</p>
+
+      <div class="contact-box">
+        <h3>Vamos conversar?</h3>
+        <p>Estou aberto a oportunidades de Analista de Processos (júnior) e funções vizinhas em processos, automação e IA — remoto para todo o Brasil ou presencial em Fortaleza. Se a sua empresa tem um processo que todo mundo sabe que está errado, mas ninguém mapeou ainda, essa é a conversa que eu sei ter.</p>
+        <div class="contact-actions">
+          <a class="btn primary" href="mailto:azjoaoluis7@gmail.com">azjoaoluis7@gmail.com</a>
+          <button type="button" class="btn" data-copy="azjoaoluis7@gmail.com">Copiar e-mail</button>
+          <a class="btn" href="https://www.linkedin.com/in/joaolfleite/" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn" href="https://github.com/joao-luisz" target="_blank" rel="noopener">GitHub</a>
+        </div>
+        <div class="copy-feedback" role="status" aria-live="polite"></div>
+      </div>
+
+      <nav class="pager" aria-label="Continuar navegando">
+        <button type="button" data-go="inicio"><span class="pk">← Anterior</span><b>Início — o mapa do universo</b></button>
+        <button type="button" class="next" data-go="escrita" style="--ac:var(--escrita)"><span class="pk">Próxima área →</span><b>02 · Escrita <span>→</span></b></button>
+      </nav>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 02 ESCRITA ============ -->
+<div class="view" id="view-escrita" style="--ac:var(--escrita)">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Trilha de navegação"><button type="button" data-go="inicio">← Início</button><span class="sep">/</span><span class="cur"><i></i>02 · Escrita</span></nav>
+    <div class="view-head">
+      <span class="idx">02 · Escrita — você está aqui</span>
+      <h2>Pensar por escrito.</h2>
+      <p class="sub">Escrevo para organizar o que aprendo antes de construir. Aqui ficam apenas notas profissionais e públicas: processos, IA aplicada, automação e método de trabalho — o que eu uso no dia a dia e posso mostrar sem reserva.</p>
+    </div>
+    <div class="view-body">
+      <h3 class="blk">Notas</h3>
+      <article class="entry reveal" id="esc-karpathy">
+        <div class="entry-top"><h3 class="serif">Terceirizar o pensamento, nunca o entendimento</h3><span class="status"><span class="dot"></span>Nota · IA e trabalho</span></div>
+        <p>Assistindo à palestra de Andrej Karpathy sobre a passagem do “vibe coding” para a engenharia agêntica, uma frase ficou comigo: a ferramenta pode executar, mas o entendimento não se delega. É a regra que levo para o meu trabalho com agentes de IA — automatizo a tarefa repetitiva, mas quem responde pelo processo, pela medição e pela decisão continuo sendo eu. Agente sem dono é só um processo bagunçado rodando mais rápido.</p>
+        <div class="conns"><span class="ck">Conecta com</span>
+          <button type="button" class="conn" style="--cc:var(--biblioteca)" data-go="biblioteca" data-target="bib-karpathy"><span class="cdot"></span>Biblioteca · a palestra de Karpathy <span class="arr">→</span></button>
+          <button type="button" class="conn" style="--cc:var(--lab)" data-go="laboratorio" data-target="lab-agentes"><span class="cdot"></span>Laboratório · estudo de agentes <span class="arr">→</span></button>
+          <button type="button" class="conn" style="--cc:var(--trabalho)" data-go="trabalho"><span class="cdot"></span>Trabalho · o método <span class="arr">→</span></button>
+        </div>
+      </article>
+      <article class="entry reveal" id="esc-processo">
+        <div class="entry-top"><h3 class="serif">Processo bagunçado sem dono</h3><span class="status"><span class="dot"></span>Nota · Processos</span></div>
+        <p>Minha maior frustração profissional tem nome: processo bagunçado, sem dono e sem número. Já vi isso no setor público e em operação privada, e o sintoma é sempre o mesmo — gente boa apagando incêndio para compensar um desenho que ninguém fez. O contrário também é sempre igual: quando alguém mapeia, mede e assume, o trabalho fica mais leve para todo mundo. É por isso que processo, para mim, não é burocracia: é cuidado com o tempo das pessoas.</p>
+        <div class="conns"><span class="ck">Conecta com</span>
+          <button type="button" class="conn" style="--cc:var(--trabalho)" data-go="trabalho"><span class="cdot"></span>Trabalho · casos e método <span class="arr">→</span></button>
+        </div>
+      </article>
+      <p class="sec-sub" style="margin-bottom:18px;">Novas notas entram aqui conforme o trabalho avança — sempre sobre temas profissionais: um processo redesenhado, uma automação que funcionou (ou não) e o que aprendi com ela.</p>
+      <div class="conns" style="border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin-top:14px;background:var(--panel);">
+        <span class="ck">Conecta com</span>
+        <button type="button" class="conn" style="--cc:var(--biblioteca)" data-go="biblioteca" data-target="bib-karpathy"><span class="cdot"></span>Biblioteca · referências de estudo <span class="arr">→</span></button>
+        <button type="button" class="conn" style="--cc:var(--trabalho)" data-go="trabalho"><span class="cdot"></span>Trabalho · casos e método <span class="arr">→</span></button>
+      </div>
+      <nav class="pager" aria-label="Continuar navegando">
+        <button type="button" data-go="trabalho" style="--ac:var(--trabalho)"><span class="pk">← Anterior</span><b>01 · Trabalho</b></button>
+        <button type="button" class="next" data-go="biblioteca" style="--ac:var(--biblioteca)"><span class="pk">Próxima área →</span><b>03 · Biblioteca <span>→</span></b></button>
+      </nav>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 03 BIBLIOTECA ============ -->
+<div class="view" id="view-biblioteca" style="--ac:var(--biblioteca)">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Trilha de navegação"><button type="button" data-go="inicio">← Início</button><span class="sep">/</span><span class="cur"><i></i>03 · Biblioteca</span></nav>
+    <div class="view-head">
+      <span class="idx">03 · Biblioteca — você está aqui</span>
+      <h2>Referências de estudo e leitura.</h2>
+      <p class="sub">Uma seleção curta e apresentável do que consulto para trabalhar e estudar — literatura clássica e engenharia de IA. Cada referência com o motivo prático de estar aqui.</p>
+    </div>
+    <div class="view-body">
+      <article class="entry reveal" id="bib-ivan">
+        <div class="entry-top"><div><h3 class="serif">A Morte de Ivan Ilitch</h3><p class="by">Lev Tolstói · novela, 1886</p></div><span class="status amber"><span class="dot"></span>Leitura de referência</span></div>
+        <p>Um clássico da literatura sobre carreira, rotina e escolhas profissionais. Leio pela escrita precisa de Tolstói e pela forma direta como a novela expõe as consequências de uma vida de trabalho vivida no automático — uma leitura que afia o olhar para qualquer discussão sobre trabalho com propósito e responsabilidade.</p>
+      </article>
+      <article class="entry reveal" id="bib-karpathy">
+        <div class="entry-top"><div><h3 class="serif">From Vibe Coding to Agentic Engineering</h3><p class="by">Andrej Karpathy · palestra, assistida em dez 2026</p></div><span class="status amber"><span class="dot"></span>Referência técnica</span></div>
+        <p>A palestra que organizou o que eu já intuía sobre trabalhar com IA: sair do improviso (“vibe”) para a engenharia de agentes com método, verificação e responsabilidade. Dela saiu a frase que virou regra no meu trabalho — e uma nota inteira na Escrita.</p>
+        <div class="conns"><span class="ck">Conecta com</span>
+          <button type="button" class="conn" style="--cc:var(--escrita)" data-go="escrita" data-target="esc-karpathy"><span class="cdot"></span>Escrita · Terceirizar o pensamento, nunca o entendimento <span class="arr">→</span></button>
+          <button type="button" class="conn" style="--cc:var(--lab)" data-go="laboratorio" data-target="lab-agentes"><span class="cdot"></span>Laboratório · estudo de agentes de IA <span class="arr">→</span></button>
+        </div>
+      </article>
+      <nav class="pager" aria-label="Continuar navegando">
+        <button type="button" data-go="escrita" style="--ac:var(--escrita)"><span class="pk">← Anterior</span><b>02 · Escrita</b></button>
+        <button type="button" class="next" data-go="laboratorio" style="--ac:var(--lab)"><span class="pk">Próxima área →</span><b>04 · Laboratório <span>→</span></b></button>
+      </nav>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 04 LABORATÓRIO ============ -->
+<div class="view" id="view-laboratorio" style="--ac:var(--lab)">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Trilha de navegação"><button type="button" data-go="inicio">← Início</button><span class="sep">/</span><span class="cur"><i></i>04 · Laboratório</span></nav>
+    <div class="view-head">
+      <span class="idx">04 · Laboratório — você está aqui</span>
+      <h2>Onde eu experimento antes de prometer.</h2>
+      <p class="sub">Projetos próprios, frentes de estudo e uma colaboração — cada um com o estágio real. “Em construção” significa exatamente isso. O que está aqui é o canteiro de onde saem as coisas que depois viram trabalho.</p>
+    </div>
+    <div class="view-body">
+      <div class="filters" role="group" aria-label="Filtrar frentes do laboratório">
+        <button type="button" data-filter="all" aria-pressed="true">Todas</button>
+        <button type="button" data-filter="proprio" aria-pressed="false">Projetos próprios</button>
+        <button type="button" data-filter="colab" aria-pressed="false">Colaboração</button>
+        <button type="button" data-filter="estudo" aria-pressed="false">Em estudo</button>
+      </div>
+      <article class="entry lab-item reveal" data-kind="proprio" id="lab-rag">
+        <div class="entry-top"><div><h3>rag-vault</h3><p class="by">Projeto próprio · RAG · base de conhecimento pessoal</p></div><span class="status"><span class="dot"></span>Experimento ativo</span></div>
+        <p>Um cofre de conhecimento consultável por linguagem natural: documentos próprios respondendo perguntas com a fonte rastreável em cada resposta. É o embrião técnico da ideia de um “segundo cérebro” que eu consiga interrogar — e a prova prática do que estudo sobre RAG.</p>
+        <div class="conns"><span class="ck">Conecta com</span><button type="button" class="conn" style="--cc:var(--lab)" data-go="laboratorio" data-target="lab-os"><span class="cdot"></span>Laboratório · Motherboard / João OS <span class="arr">→</span></button></div>
+      </article>
+      <article class="entry lab-item reveal" data-kind="proprio" id="lab-os">
+        <div class="entry-top"><div><h3>Motherboard / João OS</h3><p class="by">Projeto próprio · sistema operacional pessoal</p></div><span class="status"><span class="dot"></span>Conceito · em construção</span></div>
+        <p>A ideia de um sistema operacional pessoal de trabalho: conhecimento, projetos e decisões organizados como um sistema, não como uma pilha de arquivos. Este site é a primeira janela pública desse sistema.</p>
+        <div class="conns"><span class="ck">Conecta com</span>
+          <button type="button" class="conn" style="--cc:var(--lab)" data-go="laboratorio" data-target="lab-rag"><span class="cdot"></span>Laboratório · rag-vault <span class="arr">→</span></button>
+          <button type="button" class="conn" style="--cc:var(--sobre)" data-go="sobre"><span class="cdot"></span>Sobre · trajetória e perfil <span class="arr">→</span></button>
+        </div>
+      </article>
+      <article class="entry lab-item reveal" data-kind="proprio" id="lab-copilot">
+        <div class="entry-top"><div><h3>AI Product Analytics Copilot</h3><p class="by">Projeto próprio · IA aplicada a analytics de produto</p></div><span class="status"><span class="dot"></span>Projeto próprio</span></div>
+        <p>Um copiloto para transformar dados de produto em resposta acionável — em vez de mais um dashboard que ninguém abre. Nasceu da minha experiência com dados na BioRegistro e da pergunta: o que a IA muda, de verdade, no trabalho de quem analisa?</p>
+        <div class="conns"><span class="ck">Conecta com</span><button type="button" class="conn" style="--cc:var(--trabalho)" data-go="trabalho"><span class="cdot"></span>Trabalho · caso BioRegistro <span class="arr">→</span></button></div>
+      </article>
+      <article class="entry lab-item reveal" data-kind="proprio" id="lab-mglass">
+        <div class="entry-top"><div><h3>MGLASS</h3><p class="by">Projeto próprio · arquivo de projetos</p></div><span class="status"><span class="dot"></span>Arquivo · registro em reconstrução</span></div>
+        <p>Um dos meus projetos anteriores, hoje no arquivo: parte do registro se perdeu pelo caminho, e a documentação está sendo reconstruída a partir do que restou. Fica aqui como parte honesta do inventário — nem todo experimento sobrevive, mas todos ensinam.</p>
+      </article>
+      <article class="entry lab-item reveal" data-kind="estudo" id="lab-agentes">
+        <div class="entry-top"><div><h3>Agentes de IA — frente de estudo</h3><p class="by">Estudo ativo · agentes, RAG, MCP, governança</p></div><span class="status"><span class="dot"></span>Em estudo</span></div>
+        <p>Minha frente de estudo atual, em plano faseado e blocos curtos: como agentes de IA funcionam por dentro, onde falham, como se governa o que eles fazem. Estudo IA porque é onde o retorno está — mas estudo para entender, não para repetir a palavra da moda.</p>
+        <div class="conns"><span class="ck">Conecta com</span>
+          <button type="button" class="conn" style="--cc:var(--biblioteca)" data-go="biblioteca" data-target="bib-karpathy"><span class="cdot"></span>Biblioteca · Karpathy <span class="arr">→</span></button>
+          <button type="button" class="conn" style="--cc:var(--escrita)" data-go="escrita" data-target="esc-karpathy"><span class="cdot"></span>Escrita · a nota sobre entendimento <span class="arr">→</span></button>
+        </div>
+      </article>
+      <article class="entry lab-item reveal" data-kind="colab" id="lab-ev">
+        <div class="entry-top"><div><h3>E.V — colaboração técnica</h3><p class="by">Projeto do meu primo · eu sou orientador técnico e revisor — o projeto não é meu</p></div><span class="status"><span class="dot"></span>Colaboração ativa</span></div>
+        <p>O E.V é um projeto de inteligência artificial do meu primo, que mora fora do Brasil. Colaboro remotamente revisando arquitetura, memória persistente, segurança, backups e decisões técnicas — com FastAPI, Ollama e sistemas multiagentes na mesa. Meu papel é ajudar a construir certo, com segurança e reversibilidade. A autoria é dele; a responsabilidade técnica que eu assumo é a da revisão.</p>
+        <div class="conns"><span class="ck">Conecta com</span><button type="button" class="conn" style="--cc:var(--agora)" data-go="agora"><span class="cdot"></span>Agora · colaboração em andamento <span class="arr">→</span></button></div>
+      </article>
+      <nav class="pager" aria-label="Continuar navegando">
+        <button type="button" data-go="biblioteca" style="--ac:var(--biblioteca)"><span class="pk">← Anterior</span><b>03 · Biblioteca</b></button>
+        <button type="button" class="next" data-go="sobre" style="--ac:var(--sobre)"><span class="pk">Próxima área →</span><b>05 · Sobre <span>→</span></b></button>
+      </nav>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 05 SOBRE ============ -->
+<div class="view" id="view-sobre" style="--ac:var(--sobre)">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Trilha de navegação"><button type="button" data-go="inicio">← Início</button><span class="sep">/</span><span class="cur"><i></i>05 · Sobre</span></nav>
+    <div class="view-head">
+      <span class="idx">05 · Sobre — você está aqui</span>
+      <h2>Perfil e trajetória.</h2>
+      <p class="sub">João em 10 segundos: formado em tecnologia pela UFC, já organizei os dados de um município inteiro e de concursos com dezenas de milhares de candidatos — e nos dois casos o problema nunca era a ferramenta. Era o processo. É ele que eu arrumo.</p>
+    </div>
+    <div class="view-body">
+      <p>Minha trajetória mistura três mundos que raramente conversam: <strong>administração pública</strong>, onde digitalizei o Cadastro Único de Uruburetama; <strong>operações de dados</strong>, onde processei concursos públicos em escala na BioRegistro; e <strong>ensino e desenvolvimento</strong>, onde formei alunos em nuvem e construí software. O fio que costura tudo: processo bagunçado, sem dono e sem número me incomoda — e meu primeiro instinto é mapear, medir e automatizar a parte repetitiva.</p>
+      <p>Trabalho melhor com gente do que sozinho diante de uma planilha: converso com quem executa, entendo a dor real e alinho todo mundo numa decisão. Minhas qualidades, ditas por mim sem enfeite: sou bom de conversa, entendo a dor dos outros e me ponho no lugar deles, acho soluções rápido, lido bem com pressão e com atividades novas, e sou proativo e versátil. Sob pressão, meu reflexo é reorganizar o todo.</p>
+      <p>Fora dos projetos, mantenho uma rotina de estudo contínuo em IA e automação e escrevo notas profissionais sobre o que aprendo — é assim que transformo experiência em método que outras pessoas conseguem usar.</p>
+      <h3 class="blk">Ficha</h3>
+      <div class="fact-grid">
+        <div class="fact"><div class="k">Base</div><div class="v">Fortaleza, CE<span>Trajetória também ligada a Uruburetama, no interior do Ceará</span></div></div>
+        <div class="fact"><div class="k">Formação</div><div class="v">Análise e Desenvolvimento de Sistemas<span>Universidade Federal do Ceará (UFC)</span></div></div>
+        <div class="fact"><div class="k">Trabalho</div><div class="v">Remoto ou presencial em Fortaleza<span>Analista de Processos com IA e Automação</span></div></div>
+        <div class="fact"><div class="k">Idiomas</div><div class="v">Português · Inglês intermediário<span>Em evolução contínua</span></div></div>
+        <div class="fact"><div class="k">Certificações</div><div class="v">Google IT Support · Google Data Analytics</div></div>
+        <div class="fact"><div class="k">Foco atual</div><div class="v">Processos, IA e automação<span>Dados e BI como competência de apoio</span></div></div>
+      </div>
+      <h3 class="blk">Interesses</h3>
+      <div class="skill-groups">
+        <div class="skill-group"><h4 style="color:var(--sobre)">Temas</h4><div class="tags"><span class="tag">Tecnologia e IA</span><span class="tag">Automação</span><span class="tag">História</span><span class="tag">Escrita</span><span class="tag">Leitura</span></div></div>
+        <div class="skill-group"><h4 style="color:var(--sobre)">Jogos e séries</h4><div class="tags"><span class="tag">Cyberpunk 2077</span><span class="tag">Red Dead Redemption 2</span><span class="tag">Elden Ring</span><span class="tag">Silo</span><span class="tag">Severance</span><span class="tag">Ted Lasso</span></div></div>
+      </div>
+      <p class="small muted" style="margin-top:12px;">Aprecio jogos e séries com boas histórias — um interesse leve, fora do horário de trabalho.</p>
+      <div class="contact-box">
+        <h3>Fale comigo</h3>
+        <p>Respondo pessoalmente. Para trabalho, parcerias ou uma boa conversa sobre processo e IA:</p>
+        <div class="contact-actions">
+          <a class="btn primary" href="mailto:azjoaoluis7@gmail.com">azjoaoluis7@gmail.com</a>
+          <button type="button" class="btn" data-copy="azjoaoluis7@gmail.com">Copiar e-mail</button>
+          <a class="btn" href="https://www.linkedin.com/in/joaolfleite/" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn" href="https://github.com/joao-luisz" target="_blank" rel="noopener">GitHub</a>
+        </div>
+        <div class="copy-feedback" role="status" aria-live="polite"></div>
+      </div>
+      <nav class="pager" aria-label="Continuar navegando">
+        <button type="button" data-go="laboratorio" style="--ac:var(--lab)"><span class="pk">← Anterior</span><b>04 · Laboratório</b></button>
+        <button type="button" class="next" data-go="agora" style="--ac:var(--agora)"><span class="pk">Próxima área →</span><b>Agora · o momento <span>→</span></b></button>
+      </nav>
+    </div>
+  </div>
+</div>
+
+<!-- ============ AGORA ============ -->
+<div class="view" id="view-agora" style="--ac:var(--agora)">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Trilha de navegação"><button type="button" data-go="inicio">← Início</button><span class="sep">/</span><span class="cur"><i></i>Agora</span></nav>
+    <div class="view-head">
+      <span class="idx">Agora · página datada — você está aqui</span>
+      <h2>O que está na minha mesa.</h2>
+      <p class="sub">Um retrato do momento, no espírito das páginas “now”: só o que é verdade hoje. Atualizado em <strong>9 de dezembro de 2026</strong>.</p>
+    </div>
+    <div class="view-body">
+      <div class="now-list">
+        <div class="now-item"><span class="k">Trabalho</span><p><b>Buscando a próxima oportunidade</b> como Analista de Processos júnior — remoto para todo o Brasil como caminho preferido, presencial em Fortaleza aceito — com candidaturas e processos seletivos em andamento e o LinkedIn reposicionado para processos, IA e automação.</p></div>
+        <div class="now-item"><span class="k">Estudo</span><p><b>Especialização em IA e processos em plano faseado</b>, em blocos curtos e profundos: agentes, governança e automação. Meta registrada: inscrever-me no curso gratuito da Poli-USP “Governança de TI na era dos agentes de IA” (inscrições até 24 de fevereiro de 2027).</p></div>
+        <div class="now-item"><span class="k">Colaboração</span><p><b>Orientando tecnicamente o E.V</b>, projeto de IA do meu primo: revisão de arquitetura, memória e segurança, de forma remota e contínua.</p></div>
+        <div class="now-item"><span class="k">Construção</span><p><b>Este portfólio, versão 2.</b> Navegação redesenhada para ninguém se perder, visual modernizado e uma demonstração interativa de AS-IS → TO-BE funcionando na área de Trabalho — a base sobre a qual as próximas camadas vão crescer.</p></div>
+      </div>
+      <div class="contact-box">
+        <h3>Quer acompanhar ou conversar?</h3>
+        <p>O canal mais rápido é o e-mail; o mais público, o LinkedIn — onde também publico o que estou aprendendo.</p>
+        <div class="contact-actions">
+          <a class="btn primary" href="mailto:azjoaoluis7@gmail.com">azjoaoluis7@gmail.com</a>
+          <button type="button" class="btn" data-copy="azjoaoluis7@gmail.com">Copiar e-mail</button>
+          <a class="btn" href="https://www.linkedin.com/in/joaolfleite/" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+        <div class="copy-feedback" role="status" aria-live="polite"></div>
+      </div>
+      <nav class="pager" aria-label="Continuar navegando">
+        <button type="button" data-go="sobre" style="--ac:var(--sobre)"><span class="pk">← Anterior</span><b>05 · Sobre</b></button>
+        <button type="button" class="next" data-go="inicio"><span class="pk">Recomeçar →</span><b>Início · mapa do universo <span>→</span></b></button>
+      </nav>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="foot-in"><span>JOÃO LUIS · PORTFÓLIO · V2 · DEZ 2026</span><span>FORTALEZA, CE — REMOTO PARA TODO O BRASIL</span></div>
+</footer>
+
+<script>
+(function(){
+  var VIEWS=['inicio','trabalho','escrita','biblioteca','laboratorio','sobre','agora'];
+  var LABELS={inicio:'Início',trabalho:'01 · Trabalho',escrita:'02 · Escrita',biblioteca:'03 · Biblioteca',laboratorio:'04 · Laboratório',sobre:'05 · Sobre',agora:'Agora'};
+  var allNavBtns=document.querySelectorAll('[data-go]');
+  var topBtns=document.querySelectorAll('nav.mainnav button[data-go], .bottom-nav button[data-go]');
+  var ctxLabel=document.getElementById('ctxLabel');
+  var current='inicio';
+
+  function show(view,targetId){
+    if(VIEWS.indexOf(view)===-1)view='inicio';
+    current=view;
+    VIEWS.forEach(function(v){var el=document.getElementById('view-'+v);if(el)el.classList.toggle('on',v===view);});
+    topBtns.forEach(function(b){b.classList.toggle('active',b.getAttribute('data-go')===view);});
+    if(ctxLabel){ctxLabel.innerHTML = view==='inicio' ? 'Você está em <b>Início</b> <span class="sep">·</span> escolha uma área no menu ou no mapa abaixo' : 'Você está em <b>Início</b> <span class="sep">/</span> <b>'+LABELS[view]+'</b>';}
+    var cb=document.getElementById('ctxBack'); if(cb) cb.textContent = view==='inicio' ? '↑ Topo da página' : '← Voltar ao início';
+    try{history.replaceState(null,'','#'+view);}catch(e){}
+    if(targetId){
+      var t=document.getElementById(targetId);
+      if(t){setTimeout(function(){t.scrollIntoView({block:'start',behavior:'smooth'});t.classList.add('flash');setTimeout(function(){t.classList.remove('flash');},2200);},80);return;}
+    }
+    window.scrollTo({top:0,behavior:'auto'});
+    requestAnimationFrame(observeReveals);
+  }
+  allNavBtns.forEach(function(el){el.addEventListener('click',function(ev){ev.preventDefault();show(el.getAttribute('data-go'),el.getAttribute('data-target')||null);});});
+  document.getElementById('ctxBack').addEventListener('click',function(){show('inicio');});
+
+  /* Lab filters */
+  var filterBtns=document.querySelectorAll('.filters button[data-filter]');
+  filterBtns.forEach(function(btn){btn.addEventListener('click',function(){
+    var f=btn.getAttribute('data-filter');
+    filterBtns.forEach(function(b){b.setAttribute('aria-pressed',String(b===btn));});
+    document.querySelectorAll('.lab-item').forEach(function(item){item.style.display=(f==='all'||item.getAttribute('data-kind')===f)?'':'none';});
+  });});
+
+  /* Copy email */
+  document.querySelectorAll('[data-copy]').forEach(function(btn){btn.addEventListener('click',function(){
+    var email=btn.getAttribute('data-copy');var box=btn.closest('.contact-box');var feedback=box?box.querySelector('.copy-feedback'):null;
+    function done(ok){if(feedback)feedback.textContent=ok?'E-mail copiado. É só colar e enviar.':'Não consegui copiar automaticamente — o e-mail é '+email;}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(email).then(function(){done(true);},function(){done(false);});}
+    else{var ta=document.createElement('textarea');ta.value=email;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();var ok=false;try{ok=document.execCommand('copy');}catch(e){ok=false;}document.body.removeChild(ta);done(ok);}
+  });});
+
+  /* ===== AS-IS → TO-BE demo ===== */
+  var range=document.getElementById('demoRange');
+  if(range){
+    var stateEl=document.getElementById('demoState'),mTime=document.getElementById('mTime'),mErr=document.getElementById('mErr'),mVis=document.getElementById('mVis'),
+        bTime=document.getElementById('bTime'),bErr=document.getElementById('bErr'),bVis=document.getElementById('bVis'),
+        btnA=document.getElementById('btnAsis'),btnT=document.getElementById('btnTobe'),anim=null;
+    function lerp(a,b,t){return a+(b-a)*t;}
+    function render(v){
+      var t=v/100;
+      range.style.setProperty('--fill',v+'%');
+      stateEl.textContent=(v<8?'AS-IS':v>92?'TO-BE':'Transformando')+' · '+v+'%';
+      stateEl.style.color=v>50?'var(--trabalho)':'#ffb38a';
+      document.querySelectorAll('#demoFlow .flow-step').forEach(function(step){
+        var showTobe=t>=0.5;
+        step.querySelector('.fs-asis').hidden=showTobe; step.querySelector('.fs-tobe').hidden=!showTobe;
+        step.querySelector('.fd-asis').hidden=showTobe; step.querySelector('.fd-tobe').hidden=!showTobe;
+        step.style.borderColor=showTobe?'color-mix(in srgb, var(--trabalho) 45%, var(--line))':'var(--line)';
+      });
+      var mins=Math.round(lerp(18,7,t)); mTime.textContent=mins+' min'; bTime.style.width=Math.round(lerp(100,39,t))+'%'; bTime.style.background=t>.5?'var(--trabalho)':'#e08a5a';
+      var err=Math.round(lerp(22,4,t)); mErr.textContent=err+'%'; bErr.style.width=Math.round(lerp(88,16,t))+'%'; bErr.style.background=t>.5?'var(--trabalho)':'#e08a5a';
+      mVis.textContent=t<.25?'Quase zero':t<.6?'Parcial':'Tempo real'; bVis.style.width=Math.round(lerp(6,96,t))+'%'; bVis.style.background=t>.5?'var(--trabalho)':'#e08a5a';
+      btnA.className=v<50?'on-asis':''; btnT.className=v>=50?'on-tobe':'';
+    }
+    function animateTo(target){
+      if(anim)cancelAnimationFrame(anim);
+      var start=parseInt(range.value,10)||0,startTime=null;
+      function stepFn(ts){if(!startTime)startTime=ts;var p=Math.min(1,(ts-startTime)/550);var eased=1-Math.pow(1-p,3);var val=Math.round(start+(target-start)*eased);range.value=val;render(val);if(p<1)anim=requestAnimationFrame(stepFn);}
+      anim=requestAnimationFrame(stepFn);
+    }
+    range.addEventListener('input',function(){if(anim)cancelAnimationFrame(anim);render(parseInt(range.value,10));});
+    btnA.addEventListener('click',function(){animateTo(0);});
+    btnT.addEventListener('click',function(){animateTo(100);});
+    render(0);
+  }
+
+  /* Reveal on scroll */
+  var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.08}):null;
+  function observeReveals(){document.querySelectorAll('.reveal:not(.in)').forEach(function(el){if(io)io.observe(el);else el.classList.add('in');});}
+  observeReveals();
+
+  /* Progress + back to top */
+  var prog=document.getElementById('progress'),backTop=document.getElementById('backTop');
+  window.addEventListener('scroll',function(){
+    var h=document.documentElement;var max=h.scrollHeight-h.clientHeight;var p=max>0?(h.scrollTop/max)*100:0;
+    if(prog)prog.style.width=p+'%'; if(backTop)backTop.classList.toggle('show',h.scrollTop>700);
+  },{passive:true});
+  backTop.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+
+  /* Keyboard: Alt+1..6 quick nav */
+  document.addEventListener('keydown',function(e){if(e.altKey&&!e.ctrlKey&&!e.metaKey){var map={'1':'inicio','2':'trabalho','3':'escrita','4':'biblioteca','5':'laboratorio','6':'sobre'};if(map[e.key]){e.preventDefault();show(map[e.key]);}}});
+
+  var initial=(location.hash||'').replace('#','');
+  show(VIEWS.indexOf(initial)!==-1?initial:'inicio');
+
+  /* Hero canvas */
+  var canvas=document.getElementById('net');
+  var reduceMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(canvas&&canvas.getContext&&!reduceMotion){
+    var ctx=canvas.getContext('2d'),pts=[],W=0,H=0,raf=null;
+    var COLORS=['#2ee6c3','#b79cff','#ffc24b','#7ee787','#ff8fa3'];
+    function size(){var r=canvas.parentElement.getBoundingClientRect();W=canvas.width=Math.max(300,r.width);H=canvas.height=Math.max(300,r.height);var n=Math.min(42,Math.floor(W/28));pts=[];for(var i=0;i<n;i++){pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,c:COLORS[i%COLORS.length]});}}
+    function tick(){ctx.clearRect(0,0,W,H);var i,j,p,q,dx,dy,d;for(i=0;i<pts.length;i++){p=pts[i];p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;for(j=i+1;j<pts.length;j++){q=pts[j];dx=p.x-q.x;dy=p.y-q.y;d=Math.sqrt(dx*dx+dy*dy);if(d<130){ctx.strokeStyle='rgba(242,239,232,'+(0.09*(1-d/130)).toFixed(3)+')';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke();}}ctx.fillStyle=p.c;ctx.beginPath();ctx.arc(p.x,p.y,1.8,0,Math.PI*2);ctx.fill();}raf=requestAnimationFrame(tick);}
+    function sync(){var vis=document.getElementById('view-inicio').classList.contains('on');if(vis&&!raf){size();tick();}if(!vis&&raf){cancelAnimationFrame(raf);raf=null;}}
+    window.addEventListener('resize',function(){if(raf)size();});setInterval(sync,600);sync();
+  }
+})();
+</script>
+</body>
+</html>
