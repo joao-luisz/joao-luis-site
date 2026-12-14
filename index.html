@@ -8,6 +8,9 @@
 <meta property="og:title" content="João Luis Feitosa Leite — Processos, Dados, Automação e IA">
 <meta property="og:description" content="Eu começo onde alguma coisa não funciona. O nome do cargo vem depois.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://joao-luisz.github.io/joao-luis-site/">
+<meta property="og:image" content="https://joao-luisz.github.io/joao-luis-site/og.png">
+<link rel="canonical" href="https://joao-luisz.github.io/joao-luis-site/">
 <style>
 :root{--bg:#0b0f14;--surface:#121922;--surface2:#182231;--text:#eef3f8;--muted:#a7b4c2;--accent:#4cc2ff;--accent2:#7c5cff;--line:#243142;--radius:18px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
@@ -35,7 +38,7 @@ h1 .grad{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-
 section{padding:56px 0}
 h2{font-size:clamp(1.6rem,3.5vw,2.3rem);margin:0 0 10px}
 .sub{color:var(--muted);max-width:700px;margin:0 0 32px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:18px}
 .card{background:linear-gradient(180deg,var(--surface2),var(--surface));border:1px solid var(--line);border-radius:var(--radius);padding:26px;display:flex;flex-direction:column;gap:10px}
 .card h3{margin:0;font-size:1.25rem}.card p{margin:0;color:var(--muted);flex:1}
 .tags{display:flex;gap:8px;flex-wrap:wrap}
@@ -49,6 +52,8 @@ h2{font-size:clamp(1.6rem,3.5vw,2.3rem);margin:0 0 10px}
 .step h3{margin:0 0 6px}.step p{margin:0;color:var(--muted);font-size:.96rem}
 .contact{text-align:center;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:48px 26px}
 footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:.92rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.contact .btn{overflow-wrap:anywhere}
+@media(max-width:480px){.hero{padding:56px 0 44px}section{padding:40px 0}.article{padding:24px}.contact{padding:36px 18px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -56,14 +61,14 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <header><div class="wrap"><nav aria-label="Principal">
 <a class="logo" href="#">João Luis Feitosa Leite</a>
-<ul><li><a href="#projetos">Projetos</a></li><li><a href="#artigo">Artigo</a></li><li><a href="#metodo">Método</a></li><li><a href="#contato">Contato</a></li></ul>
+<ul><li><a href="#projetos">Projetos</a></li><li><a href="#ensaios">Ensaios</a></li><li><a href="#metodo">Método</a></li><li><a href="#contato">Contato</a></li></ul>
 </nav></div></header>
 
 <main id="conteudo" class="wrap">
 <section class="hero" aria-labelledby="titulo">
-<p class="eyebrow">Processos · Dados · Automação · IA Aplicada a Operações</p>
+<p class="eyebrow">Implantação · Processos · Dados · Suporte · IA Aplicada</p>
 <h1 id="titulo">Eu começo onde alguma coisa <span class="grad">não funciona.</span><br>O nome do cargo vem depois.</h1>
-<p class="lead">Não sou só de dados, nem só de processos, nem só de IA. Trabalho na fronteira entre eles: meço o processo real, provo com dados, automatizo o que vale a pena e governo a IA antes de escalar.</p>
+<p class="lead">Implanto e organizo operação com processo medido e dado confiável: levantamento, configuração, treinamento, suporte e automação onde o retorno aparece. IA aplicada como diferencial, sem hype.</p>
 <div class="cta">
 <a class="btn primary" href="#projetos">Ver projetos</a>
 <a class="btn" href="https://github.com/joao-luisz" rel="noopener">GitHub</a>
@@ -72,6 +77,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 <div class="pillars">
 <article class="pillar"><h3>Processos</h3><p>AS-IS real, gargalo nomeado, TO-BE com dono e prazo.</p></article>
 <article class="pillar"><h3>Dados</h3><p>SQL, qualidade e indicadores que sustentam decisão.</p></article>
+<article class="pillar"><h3>Implantação e suporte</h3><p>Onboarding, treinamento, go-live e acompanhamento do usuário.</p></article>
 <article class="pillar"><h3>Automação</h3><p>Workflow e integração onde o retorno é medido.</p></article>
 <article class="pillar"><h3>IA Aplicada</h3><p>Agente propõe, humano autoriza, auditoria prova.</p></article>
 </div>
@@ -92,18 +98,29 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 <article class="card"><h3>PedidoFlow</h3><p>Fluxo de pedidos ponta a ponta — atendimento, cozinha, entrega e gestor — com pedido entrando uma única vez, fila única e medição de tempo, erro e faturamento.</p><p><span class="metric">4 visões</span> por função, uma fonte de verdade</p><div class="tags"><span class="tag">Operações</span><span class="tag">Workflow</span><span class="tag">Indicadores</span></div><a href="https://github.com/joao-luisz/pedidoflow" rel="noopener">Ver no GitHub →</a></article>
 
 <article class="card"><h3>Dados públicos do Ceará</h3><p>Limpeza, SQL, indicadores e recomendação a partir de dado público real — problema, método e limitações documentados.</p><div class="tags"><span class="tag">SQL</span><span class="tag">Dados abertos</span><span class="tag">Indicadores</span></div><a href="https://github.com/joao-luisz/dados-publicos-ceara" rel="noopener">Ver no GitHub →</a></article>
+<article class="card"><h3>OpsEval BR</h3><p>Benchmark aberto de agentes de IA em operações brasileiras, com tarefas sintéticas rotuladas, erro crítico, escalação humana e limitações declaradas.</p><p><span class="metric">64 tarefas</span> · 12 testes · CI verde</p><div class="tags"><span class="tag">Evals</span><span class="tag">Operações</span><span class="tag">IA governada</span></div><a href="https://github.com/joao-luisz/ops-eval-br" rel="noopener">Ver no GitHub →</a></article>
 </div>
 </section>
 
-<section id="artigo" aria-labelledby="artigo-titulo">
-<h2 id="artigo-titulo">Publicação</h2>
-<p class="sub">Pesquisa própria, com experimento reproduzível e hipóteses testadas no próprio artefato.</p>
+<section id="ensaios" aria-labelledby="ensaios-titulo">
+<h2 id="ensaios-titulo">Ensaios</h2>
+<p class="sub">Texto curto, tese clara e limitação declarada. Sem hype.</p>
+<div class="grid">
 <article class="article">
-<p class="eyebrow">Artigo técnico-científico · Preprint independente · Dezembro de 2026</p>
-<h3>Aprovação não é autorização: alçada, vínculo criptográfico e evidência auditável para agentes de IA em processos operacionais</h3>
-<p>Aprovação humana virou sinônimo de controle — mas aprovação é só um evento. Autorização é um vínculo verificável entre quem aprovou, o quê exatamente foi aprovado, sob qual alçada e com qual evidência reconstruível. Testei a tese com um benchmark adversarial de <strong>1.080 ensaios</strong> sobre a plataforma Orquestra: encontrei falhas reais, propus a correção e medi o custo dela.</p>
-<p><a href="https://github.com/joao-luisz/orquestra" rel="noopener">Artefato e benchmark no GitHub →</a></p>
+<p class="eyebrow">Artigo técnico · Dezembro de 2026</p>
+<h3>Aprovação não é autorização</h3>
+<p>Aprovação humana virou sinônimo de controle — mas aprovação é só um evento. Autorização é um vínculo verificável entre quem aprovou, o quê exatamente foi aprovado, sob qual alçada e com qual evidência reconstruível. Testei a tese em benchmark adversarial sobre a Orquestra: payload alterado após aprovação passou 30/30 antes da correção e 0/30 depois, em dados sintéticos e sem LLM no núcleo.</p>
+<p><a href="https://github.com/joao-luisz/aprovacao-nao-e-autorizacao" rel="noopener">Artigo e benchmark no GitHub →</a></p>
 </article>
+<article class="article">
+<p class="eyebrow">Ensaio curto · Implantação e processos</p>
+<h3>Implantar é fazer caber</h3>
+<p>Sistema novo não entra numa empresa como peça de quebra-cabeça. Ele entra numa rotina que já tem dono, pressa, exceção e medo de parar. Por isso implantação boa começa antes da configuração: ouvir quem opera, mapear o processo real, separar regra de hábito e nomear o que não pode quebrar no go-live.</p>
+<p>Depois vem o trabalho sem glamour: parametrizar, migrar dado com validação, treinar usuário-chave, acompanhar os primeiros dias e registrar onde a realidade desviou do desenho. Processo que cabe não é o mais bonito no fluxograma. É o que a equipe consegue repetir na segunda-feira, com suporte acessível e número para provar se melhorou.</p>
+<p>IA pode ajudar a resumir chamado, sugerir próximo passo e apontar gargalo. Mas quem implanta precisa primeiro entender a operação. Ferramenta sem encaixe vira mais uma aba aberta. Encaixe com medição vira retorno.</p>
+<p><a href="https://github.com/joao-luisz/orquestra" rel="noopener">Orquestra no GitHub →</a> · <a href="https://github.com/joao-luisz/ops-eval-br" rel="noopener">OpsEval BR →</a></p>
+</article>
+</div>
 </section>
 
 <section id="metodo" aria-labelledby="metodo-titulo">
@@ -120,7 +137,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 <section id="contato" aria-labelledby="contato-titulo">
 <div class="contact">
 <h2 id="contato-titulo">Vamos conversar?</h2>
-<p class="sub" style="margin-inline:auto">Aberto a oportunidades em processos, dados, automação e IA aplicada — remoto ou Fortaleza, CE.</p>
+<p class="sub" style="margin-inline:auto">Aberto a oportunidades em implantação, processos, dados, suporte funcional e automação — remoto ou Fortaleza, CE.</p>
 <div class="cta" style="justify-content:center">
 <a class="btn primary" href="mailto:azjoaoluis7@gmail.com">azjoaoluis7@gmail.com</a>
 <a class="btn" href="https://www.linkedin.com/in/joaolfleite/" rel="noopener">LinkedIn</a>
